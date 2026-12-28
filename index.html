@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Flowers for you</title>
+<meta name="claude:search" content="Flowers that bloom across the screen, then a bouquet and photos on a dark background.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* flowers and our photos */
+:root{--sky:#F163A8;--paper:#fbf7ee;--ink:#2a2b3d;--rose:#c2456e;--soft:#eadfd0;--light:#2b0d1c;
+--hand:'Caveat',cursive;--body:'Lora',Georgia,serif;color-scheme:light}
+body{background:var(--sky);color:var(--light);font-family:var(--body);font-size:17px;line-height:1.7}
+main{max-width:34rem;margin:0 auto;padding-block:2.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
+h1{font:600 clamp(2.6rem,12vw,3.6rem)/1.1 var(--hand);margin:0 0 .5rem}
+#garden{position:fixed;inset:0;width:100%;height:100%;z-index:20;transition:opacity 1.4s,filter 1.4s;cursor:pointer;background:#fdfaf6}
+#garden.gone{opacity:0;filter:blur(14px);pointer-events:none}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+figure{margin:0;background:#fbf7ee;color:#2a2b3d;padding:.5rem .5rem .25rem;transform:rotate(-3deg);box-shadow:0 10px 24px #0006}
+figure:nth-child(even){transform:rotate(3deg)}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eadfd0}
+figcaption{font:600 1.2rem var(--hand)}
+.envelope{display:block;width:min(100%,18rem);margin:2rem auto 0;background:none;border:0;padding:0;cursor:pointer}
+.envelope svg{display:block;width:100%;height:auto}
+.letter{background:#fbf7ee;color:#2a2b3d;text-align:left;font:600 1.5rem/1.4 var(--hand);padding:1.5rem;margin-top:1.5rem;border-radius:14px}
+.bouquet{display:block;width:min(100%,20rem);height:auto;margin:1rem auto 0;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#garden{display:none}}
+</style>
+</head>
+<body>
+<canvas id="garden" aria-label="Flowers blooming. Tap to skip."></canvas>
+<main>
+<h1>Hi Love, I'm sorry na pls balik kana :'((</h1>
+<p>di pako ka palit flowers pero gi buhat nako ni para e send sa imo.
+    gi search pa nako na unsaon ang effects para murag mo bloom sa screen ang flowers :'((
+</p>
+<canvas class="bouquet" id="bouquet" width="640" height="680" role="img" aria-label="A bouquet of flowers"></canvas>
+<button class="envelope" id="open" aria-label="Ablihi ang sulat">
+<svg viewBox="0 0 240 160"><rect width="240" height="160" rx="8" fill="#eadfd0"/><path d="M0 156 92 76M240 156 148 76" stroke="#cdbda6" stroke-width="2" fill="none"/><path d="M2 4 120 96 238 4" fill="#fbf7ee" stroke="#cdbda6" stroke-width="2"/><path d="M120 112c-30-18-24-42-10-42 6 0 9 4 10 8 1-4 4-8 10-8 14 0 20 24-10 42z" fill="#c2456e"/></svg>
+</button>
+<div class="letter" id="letter" hidden>
+<!-- ======= IBUTANG IMONG SULAT DIRI. Usa ka <p>...</p> kada paragraph. ======= -->
+<p>Hi love,</p>
+<p>I miss you so much, love. Balik kana, please. Gi-effortan nako ni'g buhat para sa imo, 
+    and I really hope ma appreciate nimo. I know things aren't okay between us right now,
+     but I still want us. I'm sorry for everything, love. I miss you, and I just want to be with you again. Mag hulat ko bisag di naka, 
+     bisag ni ingon kag di naka mo balik mag huwat japon ko :'((  </p>
+<p>Balik kana, please. :((</p>
+<!-- ======= KATAPUSAN SA SULAT ======= -->
+</div>
+<div class="pics">
+<figure><img onerror="this.parentNode.hidden=true" src="pic1.jpg" alt="Picture namo 1"><figcaption>us 🤍</figcaption></figure>
+<figure><img onerror="this.parentNode.hidden=true" src="pic2.jpg" alt="Picture namo 2"><figcaption>us 🤍</figcaption></figure>
+<figure><img onerror="this.parentNode.hidden=true" src="pic3.jpg" alt="Picture namo 3"><figcaption>us 🤍</figcaption></figure>
+<figure><img onerror="this.parentNode.hidden=true" src="pic4.jpg" alt="Picture namo 4"><figcaption>us 🤍</figcaption></figure>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function petal(c,len,w,col,tip){const g=c.createLinearGradient(0,0,0,-len);g.addColorStop(0,col);g.addColorStop(1,tip);c.fillStyle=g;c.strokeStyle='#7a3b4a22';c.lineWidth=1;
+c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-w,-len*.35,-w*.9,-len*1.05,0,-len*.95);c.bezierCurveTo(w*.9,-len*1.05,w,-len*.35,0,0);c.fill();c.stroke()}
+function ring(c,n,len,w,col,tip,off){for(let i=0;i<n;i++){c.save();c.rotate(off+i*2*Math.PI/n+(rnd()-.5)*.15);petal(c,len*(.92+rnd()*.14),w,col,tip);c.restore()}}
+function sprite(kind,col,tip){const v=document.createElement('canvas');v.width=v.height=220;const c=v.getContext('2d');c.translate(110,110);c.shadowColor='#4a203033';c.shadowBlur=5;
+if(kind==='rose'){for(let k=0;k<6;k++)ring(c,6,100-k*15,62-k*8,col,tip,k*.55)}
+else if(kind==='daisy'){ring(c,18,100,15,'#efe6da',tip,0);ring(c,14,82,14,'#efe6da',tip,.2)}
+else{ring(c,5,100,70,col,tip,0);ring(c,5,52,30,col,tip,.6)}
+if(kind!=='rose'){c.fillStyle='#e9a83a';c.beginPath();c.arc(0,0,20,0,7);c.fill();c.fillStyle='#8a5a1c';for(let i=0;i<30;i++){const a=rnd()*7,d=rnd()*18;c.fillRect(Math.cos(a)*d,Math.sin(a)*d,3,3)}}
+return v}
+const F=[['rose','#d9607c','#ffc2cc'],['rose','#e58a63','#ffd9bd'],['daisy','#fff','#fff'],['open','#f2a0b4','#ffe3e8'],['open','#8f8fd6','#d9d6ff'],['rose','#c9798f','#f6d0d8'],['open','#f2c14e','#fff0b8']].map(a=>sprite(...a));
+function put(c,img,x,y,size,rot){c.save();c.translate(x,y);c.rotate(rot);c.drawImage(img,-size/2,-size/2,size,size);c.restore()}
+function bouquet(){const v=$('bouquet'),c=v.getContext('2d');c.clearRect(0,0,640,680);
+const heads=[[320,110,0],[220,150,3],[420,150,1],[145,235,2],[495,235,4],[270,235,1],[375,230,0],[320,320,3],[205,320,5],[435,320,0],[320,200,6]];
+c.strokeStyle='#6f9a70';c.lineWidth=8;heads.forEach(([x,y])=>{c.beginPath();c.moveTo(320,560);c.quadraticCurveTo((x+320)/2,440,x,y);c.stroke()});
+[[120,320,-1],[520,320,1],[170,400,-.8],[470,400,.8],[180,160,-.5],[460,160,.5]].forEach(([x,y,a])=>{c.save();c.translate(x,y);c.rotate(a);c.translate(0,55);petal(c,120,42,'#557d5c','#9cc29a');c.restore()});
+heads.forEach(([x,y,i],n)=>put(c,F[i],x,y,150,n*.7));
+c.fillStyle='#d9b48f';c.beginPath();c.moveTo(130,350);c.lineTo(345,655);c.lineTo(300,655);c.closePath();c.fill();
+c.fillStyle='#ecd0b0';c.beginPath();c.moveTo(130,350);c.quadraticCurveTo(320,450,510,350);c.lineTo(345,655);c.lineTo(295,655);c.closePath();c.fill();
+c.strokeStyle='#c2456e';c.lineWidth=14;c.lineCap='round';c.beginPath();c.moveTo(320,520);c.bezierCurveTo(220,460,230,570,320,525);c.bezierCurveTo(410,570,420,460,320,520);c.lineTo(285,610);c.moveTo(320,520);c.lineTo(358,610);c.stroke()}
+let run=0;
+function garden(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const v=$('garden'),c=v.getContext('2d'),id=++run,W=innerWidth,H=innerHeight;v.width=W;v.height=H;v.classList.remove('gone');v.hidden=false;
+const size=Math.max(80,Math.min(W,H)*.22),list=[],max=Math.hypot(W,H)/2;
+for(let y=0;y<H+size/2;y+=size*.48)for(let x=0;x<W+size/2;x+=size*.48){const px=x+(rnd()-.5)*size*.3,py=y+(rnd()-.5)*size*.3;
+list.push({x:px,y:py,s:size*(.75+rnd()*.5),r:rnd()*6,i:Math.floor(rnd()*F.length),t:Math.hypot(px-W/2,py-H/2)/max*2200+rnd()*250})}
+list.sort(()=>rnd()-.5);let start;
+function frame(now){if(id!==run)return;start=start||now;const t=now-start;c.clearRect(0,0,W,H);
+for(const f of list){let k=(t-f.t)/800;if(k<=0)continue;k=Math.min(k,1);const e=1+2.7*(k-1)**3+1.7*(k-1)**2;put(c,F[f.i],f.x,f.y,f.s*e,f.r+(1-k)*-1.5)}
+if(t<3900)requestAnimationFrame(frame);else v.classList.add('gone')}
+requestAnimationFrame(frame);
+v.onclick=()=>{run++;v.classList.add('gone')}}
+bouquet();garden();$('bouquet').onclick=garden;
+$('open').onclick=()=>{$('open').hidden=true;$('letter').hidden=false};
+</script></body>
+</html>

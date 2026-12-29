@@ -4,52 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>body{margin:0}[hidden]{display:none!important}</style>
-<title>para's imo :'((</title>
+<title>para's imo love</title>
 <meta name="claude:search" content="Flowers that bloom across the screen, then a bouquet and photos on a dark background.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap">
 <style>
-/* flowers and our photos */
-:root{--sky:#F163A8;--paper:#fbf7ee;--ink:#2a2b3d;--rose:#c2456e;--soft:#eadfd0;--light:#2b0d1c;
---hand:'Caveat',cursive;--body:'Lora',Georgia,serif;color-scheme:light}
-body{background:var(--sky);color:var(--light);font-family:var(--body);font-size:17px;line-height:1.7}
-main{max-width:34rem;margin:0 auto;padding-block:2.5rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));text-align:center}
-h1{font:600 clamp(2.6rem,12vw,3.6rem)/1.1 var(--hand);margin:0 0 .5rem}
-#garden{position:fixed;inset:0;width:100%;height:100%;z-index:20;transition:opacity 1.4s,filter 1.4s;cursor:pointer;background:#fdfaf6}
+/* pink love-letter page */
+:root{--sky:#F163A8;--paper:#fffaf6;--ink:#4a1730;--rose:#c92f73;--light:#3a0a22;--hand:'Dancing Script',cursive;--body:'Quicksand',system-ui,sans-serif;color-scheme:light}
+body{background:radial-gradient(circle at 50% 0,#ffc4de 0,#F163A8 32rem) var(--sky);color:var(--light);font:500 17px/1.7 var(--body);min-height:100vh}
+main{position:relative;z-index:1;max-width:32rem;margin:0 auto;padding-block:3rem 4rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));text-align:center}
+h1{font:700 clamp(2.8rem,13vw,4.2rem)/1.15 var(--hand);margin:0;text-wrap:balance}
+h1+p{margin:.5rem 0 0}
+#garden{position:fixed;inset:0;width:100%;height:100%;z-index:20;transition:opacity 1.4s,filter 1.4s;cursor:pointer;background:#ffe6f0}
 #garden.gone{opacity:0;filter:blur(14px);pointer-events:none}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
-figure{margin:0;background:#fbf7ee;color:#2a2b3d;padding:.5rem .5rem .25rem;transform:rotate(-3deg);box-shadow:0 10px 24px #0006}
-figure:nth-child(even){transform:rotate(3deg)}
-figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#eadfd0}
-figcaption{font:600 1.2rem var(--hand)}
-.envelope{display:block;width:min(100%,18rem);margin:2rem auto 0;background:none;border:0;padding:0;cursor:pointer}
+.bouquet{display:block;width:min(100%,21rem);height:auto;margin:1.5rem auto 0;cursor:pointer;filter:drop-shadow(0 18px 24px #7a103f55);animation:sway 6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+h2{font:700 2.1rem var(--hand);margin:3rem 0 0}
+.envelope{display:block;width:min(100%,19rem);margin:1rem auto 0;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 14px 18px #7a103f55);animation:beat 2.4s ease-in-out infinite;border-radius:12px}
+.envelope:focus-visible{outline:3px solid #fff;outline-offset:6px}
 .envelope svg{display:block;width:100%;height:auto}
-.letter{background:#fbf7ee;color:#2a2b3d;text-align:left;font:600 1.5rem/1.4 var(--hand);padding:1.5rem;margin-top:1.5rem;border-radius:14px}
-.bouquet{display:block;width:min(100%,20rem);height:auto;margin:1rem auto 0;cursor:pointer}
-@media (prefers-reduced-motion:reduce){#garden{display:none}}
+@keyframes beat{50%{transform:scale(1.04)}}
+.letter{background:var(--paper);color:var(--ink);text-align:left;font:600 1.45rem/2.2rem var(--hand);padding:2.2rem 1.5rem;margin-top:1rem;border-radius:18px;border:2px solid #fff;outline:2px dashed #f7a8cc;outline-offset:-12px;box-shadow:0 20px 40px #7a103f44;animation:rise .8s ease}
+.letter p{margin:0 0 2.2rem;background:repeating-linear-gradient(#0000 0 2.15rem,#f7c3da 2.15rem 2.2rem)}
+.letter p:last-of-type{margin:0;text-align:right}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1rem;margin-top:1.5rem}
+figure{position:relative;margin:0;background:#fff;color:var(--ink);padding:.55rem .55rem .2rem;border-radius:4px;transform:rotate(-3deg);box-shadow:0 14px 28px #7a103f55}
+figure:nth-child(even){transform:rotate(3deg)}
+figure::before{content:"";position:absolute;top:-10px;left:50%;width:4.5rem;height:1.3rem;margin-left:-2.25rem;background:#ffd9eacc;transform:rotate(-4deg)}
+figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ffe3ef}
+figcaption{font:700 1.2rem var(--hand)}
+h2:has(+.pics):not(:has(+.pics figure:not([hidden]))){display:none}
+.drift{position:fixed;top:-3rem;width:14px;height:18px;border-radius:80% 0 80% 0;background:#ffe0ee;opacity:.8;pointer-events:none;animation:drift linear infinite}
+@keyframes drift{to{transform:translate(60px,115vh) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){#garden,.drift{display:none}.bouquet,.envelope,.letter{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="garden" aria-label="Flowers blooming. Tap to skip."></canvas>
 <main>
 <h1>Hi Love, I'm sorry na pls balik kana :'((</h1>
-<p>di pako ka palit flowers pero gi buhat nako ni para e send sa imo.
+<p>di pako ka palit flowers pero gi buhat nako ni para e send sa imo. 
     gi search pa nako na unsaon ang effects para murag mo bloom sa screen pag e click nimo ang flowers :'((
 </p>
 <canvas class="bouquet" id="bouquet" width="640" height="680" role="img" aria-label="A bouquet of flowers"></canvas>
+
 <button class="envelope" id="open" aria-label="Ablihi ang sulat">
-<svg viewBox="0 0 240 160"><rect width="240" height="160" rx="8" fill="#eadfd0"/><path d="M0 156 92 76M240 156 148 76" stroke="#cdbda6" stroke-width="2" fill="none"/><path d="M2 4 120 96 238 4" fill="#fbf7ee" stroke="#cdbda6" stroke-width="2"/><path d="M120 112c-30-18-24-42-10-42 6 0 9 4 10 8 1-4 4-8 10-8 14 0 20 24-10 42z" fill="#c2456e"/></svg>
+<svg viewBox="0 0 240 160"><rect width="240" height="160" rx="12" fill="#ffd3e6"/><path d="M4 156 96 78M236 156 144 78" stroke="#f39bc4" stroke-width="2" fill="none"/><path d="M3 6 120 100 237 6Q230 0 226 0H14Q8 0 3 6Z" fill="#fff3f8" stroke="#f39bc4" stroke-width="2"/><circle cx="120" cy="96" r="24" fill="#c92f73"/><path d="M120 108c-20-12-16-27-7-27 4 0 6 3 7 5 1-2 3-5 7-5 9 0 13 15-7 27z" fill="#fff"/></svg>
 </button>
 <div class="letter" id="letter" hidden>
-
 <p>Hi love,</p>
-<p>I miss you so much, love. Balik kana, please. Gi-effortan nako ni'g buhat para sa imo. I know dili pa kaayo sya nindot, 
-    and I really hope ma appreciate nimo. I know things aren't okay between us right now,
-     but I still want us. I'm sorry for everything, love. I miss you, and I just want to be with you again. Mag hulat ko bisag di naka, 
-     bisag ni ingon kag di naka mo balik mag huwat japon ko :'((  </p>
-<p>Balik kana, please. :((</p>
+<p>I miss you so much, love. Balik kana, please. Gi-effortan nako ni'g buhat para sa imo.
+     I know dili pa kaayo sya nindot, and I really hope ma appreciate nimo. I know things aren't okay between us right now, but I still want us. I'm sorry for everything, love. I miss you, and I just want to be with you again. 
+    Mag hulat ko bisag di naka, bisag ni ingon kag di naka mo balik mag huwat japon ko :'((</p>
+<p>~ balik kana love :'(( </p>
 
 </div>
+<h2>Kita 🤍</h2>
 <div class="pics">
 <figure><img onerror="this.parentNode.hidden=true" src="pic1.jpg" alt="Picture namo 1"><figcaption>us 🤍</figcaption></figure>
 <figure><img onerror="this.parentNode.hidden=true" src="pic2.jpg" alt="Picture namo 2"><figcaption>us 🤍</figcaption></figure>
@@ -91,6 +102,7 @@ for(const f of list){let k=(t-f.t)/800;if(k<=0)continue;k=Math.min(k,1);const e=
 if(t<3900)requestAnimationFrame(frame);else v.classList.add('gone')}
 requestAnimationFrame(frame);
 v.onclick=()=>{run++;v.classList.add('gone')}}
+for(let i=0;i<16;i++){const p=document.createElement('span');p.className='drift';p.setAttribute('aria-hidden','true');p.style.left=Math.random()*96+'vw';p.style.animationDuration=9+Math.random()*9+'s';p.style.animationDelay=-Math.random()*15+'s';document.body.appendChild(p)}
 bouquet();garden();$('bouquet').onclick=garden;
 $('open').onclick=()=>{$('open').hidden=true;$('letter').hidden=false};
 </script></body>
